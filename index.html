@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建设工程信息公开分类器</title>
+<meta name="description" content="依据《政府信息公开条例》与国办发〔2017〕94号，快速判断建设工程材料属于主动公开、依申请公开还是不予公开。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<div class="wrap">
+<p class="eyebrow">Government information disclosure · Construction</p>
+<h1>建设工程信息公开分类器</h1>
+<p class="lead">输入材料名称，快速判断它属于主动公开、依申请公开，还是可以不予公开，并看到对应的法律依据与理由。</p>
+</div>
+</header>
+
+<main class="wrap">
+<section class="panel" aria-labelledby="flow-title">
+<h2 id="flow-title">判断路径</h2>
+<div class="flow">
+<div class="flow-step"><span class="step-num">01</span><strong>是不是政府信息</strong><span class="step-note">行政机关制作或保存</span></div>
+<span class="flow-arrow" aria-hidden="true">→</span>
+<div class="flow-step"><span class="step-num">02</span><strong>是不是主动公开</strong><span class="step-note">条例第 20 条 · 国办发 94 号</span></div>
+<span class="flow-arrow" aria-hidden="true">→</span>
+<div class="flow-step"><span class="step-num">03</span><strong>是否触及不予公开</strong><span class="step-note">条例第 14—16 条</span></div>
+<span class="flow-arrow" aria-hidden="true">→</span>
+<div class="flow-step"><span class="step-num">04</span><strong>依申请公开</strong><span class="step-note">条例第 27 条</span></div>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="lookup-title">
+<h2 id="lookup-title">材料查询</h2>
+<div class="controls">
+<label class="search-label" for="search">搜索材料</label>
+<input id="search" type="search" placeholder="例如：消防验收、施工合同、资质证书……" autocomplete="off">
+<div class="filters" role="group" aria-label="按公开属性筛选">
+<button type="button" class="filter is-active" data-filter="all">全部</button>
+<button type="button" class="filter" data-filter="active">主动公开</button>
+<button type="button" class="filter" data-filter="apply">依申请</button>
+<button type="button" class="filter" data-filter="mixed">部分公开</button>
+</div>
+</div>
+<p id="result-count" class="result-count" aria-live="polite"></p>
+<div id="cards" class="cards"></div>
+<p id="empty" class="empty" hidden>没有匹配的材料，换个关键词试试。</p>
+</section>
+
+<section class="panel" aria-labelledby="letter-title">
+<h2 id="letter-title">生成信息公开申请正文</h2>
+<p class="section-note">选好材料和机关，下面会生成一段可以直接复制的申请描述。</p>
+<div class="letter-form">
+<label>申请公开的材料
+<select id="letter-material"></select>
+</label>
+<label>受理机关
+<input id="letter-agency" type="text" value="××市住房和城乡建设局" placeholder="例如：××市住房和城乡建设局">
+</label>
+<label>项目名称
+<input id="letter-project" type="text" value="××项目" placeholder="填写完整项目名称">
+</label>
+</div>
+<textarea id="letter-output" rows="7" readonly aria-label="生成的申请正文"></textarea>
+<div class="letter-actions">
+<button type="button" id="copy-letter" class="primary">复制正文</button>
+<span id="copy-status" class="copy-status" role="status"></span>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="reasons-title">
+<h2 id="reasons-title">不予公开的理由速查</h2>
+<ul class="reason-list">
+<li><strong>绝对不公开</strong> — 国家秘密、法律行政法规禁止公开、公开后危及国家安全 / 公共安全 / 经济安全 / 社会稳定（条例第 14 条）。</li>
+<li><strong>相对不公开</strong> — 商业秘密、个人隐私；须书面征求第三方意见，第三方不同意且有合理理由则不公开，但涉及重大公共利益可以公开（第 15、32 条）。</li>
+<li><strong>可裁量不公开</strong> — 内部事务信息、过程性信息、行政执法案卷信息（第 16 条）。检查记录、监督计划通常落在这里。</li>
+<li><strong>程序性处理</strong> — 可区分处理的遮盖后提供（第 37 条）；需要加工分析的可不予提供（第 38 条）。</li>
+</ul>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<p>本工具为信息整理用途，不构成法律意见。具体公开范围以制作或保存该信息的机关答复为准。</p>
+</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
